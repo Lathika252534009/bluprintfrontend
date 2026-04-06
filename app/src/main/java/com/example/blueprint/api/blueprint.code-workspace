@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"name": "blueprint",
+			"path": "../../../../../../../../../../../../xampp/htdocs/blueprint"
+		},
+		{
+			"name": "Blueprint2",
+			"path": "../../../../../../../.."
+		}
+	],
+	"settings": {}
+}

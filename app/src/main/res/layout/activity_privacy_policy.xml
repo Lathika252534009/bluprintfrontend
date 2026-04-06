@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F9F7FF"
+    tools:context=".PrivacyPolicyActivity">
+
+    <!-- Top Bar -->
+    <RelativeLayout
+        android:id="@+id/top_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp">
+
+        <ImageButton
+            android:id="@+id/back_button"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/upload_back_button_background"
+            android:src="@drawable/ic_arrow_back" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:text="PRIVACY POLICY"
+            android:textColor="#6A45DE"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+    </RelativeLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/top_bar"
+        android:layout_above="@+id/i_understand_button"
+        android:scrollbars="vertical"
+        android:scrollbarFadeDuration="0">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <ImageView
+                android:layout_width="96dp"
+                android:layout_height="96dp"
+                android:layout_gravity="center_horizontal"
+                android:background="@drawable/avatar_background"
+                android:padding="24dp"
+                android:src="@drawable/ic_privacy_large" />
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                app:cardBackgroundColor="@android:color/white"
+                app:cardCornerRadius="20dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="24dp">
+
+                    <TextView
+                        style="@style/PrivacyPolicyTitle"
+                        android:text="1. INFORMATION WE COLLECT" />
+
+                    <TextView
+                        style="@style/PrivacyPolicyContent"
+                        android:text="We collect information that you provide directly to us, including your name, email address, phone number, academic information, and any documents you upload or scan through our application." />
+
+                    <TextView
+                        style="@style/PrivacyPolicyTitle"
+                        android:layout_marginTop="16dp"
+                        android:text="2. HOW WE USE YOUR INFORMATION" />
+
+                    <TextView
+                        style="@style/PrivacyPolicyContent"
+                        android:text="Your information is used to provide and improve our services, analyze your exam patterns, generate blueprints, and send you relevant notifications about your academic progress." />
+
+                    <TextView
+                        style="@style/PrivacyPolicyTitle"
+                        android:layout_marginTop="16dp"
+                        android:text="3. DATA SECURITY" />
+
+                    <TextView
+                        style="@style/PrivacyPolicyContent"
+                        android:text="We implement industry-standard security measures to protect your personal information. Your data is encrypted during transmission and storage. We do not share your information with third parties without your explicit consent." />
+
+                    <TextView
+                        style="@style/PrivacyPolicyTitle"
+                        android:layout_marginTop="16dp"
+                        android:text="4. DATA RETENTION" />
+
+                    <TextView
+                        style="@style/PrivacyPolicyContent"
+                        android:text="We retain your information for as long as your account is active or as needed to provide you services. You can request deletion of your data at any time through the Data Management section." />
+
+                    <TextView
+                        style="@style/PrivacyPolicyTitle"
+                        android:layout_marginTop="16dp"
+                        android:text="5. YOUR RIGHTS" />
+
+                    <TextView
+                        style="@style/PrivacyPolicyContent"
+                        android:text="You have the right to access, update, or delete your personal information. You can also opt-out of notifications and choose what data you want to share with us." />
+
+                    <TextView
+                        style="@style/PrivacyPolicyTitle"
+                        android:layout_marginTop="16dp"
+                        android:text="6. COOKIES AND TRACKING" />
+
+                    <TextView
+                        style="@style/PrivacyPolicyContent"
+                        android:text="We use cookies and similar tracking technologies to enhance your experience and analyze app usage. You can manage cookie preferences in your device settings." />
+
+                    <TextView
+                        style="@style/PrivacyPolicyTitle"
+                        android:layout_marginTop="16dp"
+                        android:text="7. CHANGES TO POLICY" />
+
+                    <TextView
+                        style="@style/PrivacyPolicyContent"
+                        android:text="We may update this privacy policy from time to time. We will notify you of any significant changes through the app or via email." />
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+        </LinearLayout>
+    </ScrollView>
+
+    <TextView
+        android:id="@+id/i_understand_button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_margin="16dp"
+        android:background="@drawable/frequency_tab_background"
+        android:gravity="center"
+        android:paddingTop="16dp"
+        android:paddingBottom="16dp"
+        android:text="I UNDERSTAND"
+        android:textColor="@android:color/white"
+        android:textStyle="bold" />
+
+</RelativeLayout>

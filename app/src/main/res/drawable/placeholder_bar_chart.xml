@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="300dp"
+    android:height="150dp"
+    android:viewportWidth="300"
+    android:viewportHeight="150">
+
+    <!-- Y-axis Lines -->
+    <path
+        android:strokeColor="#EEEEEE"
+        android:strokeWidth="1"
+        android:pathData="M30,25 L290,25"/>
+    <path
+        android:strokeColor="#EEEEEE"
+        android:strokeWidth="1"
+        android:pathData="M30,50 L290,50"/>
+    <path
+        android:strokeColor="#EEEEEE"
+        android:strokeWidth="1"
+        android:pathData="M30,75 L290,75"/>
+    <path
+        android:strokeColor="#EEEEEE"
+        android:strokeWidth="1"
+        android:pathData="M30,100 L290,100"/>
+
+    <!-- Bars -->
+    <path
+        android:fillColor="#8A63D2"
+        android:pathData="M40,25 h 20 v 105 h -20 z" />
+    <path
+        android:fillColor="#8A63D2"
+        android:pathData="M70,40 h 20 v 90 h -20 z" />
+    <path
+        android:fillColor="#EC4899"
+        android:pathData="M100,55 h 20 v 75 h -20 z" />
+    <path
+        android:fillColor="#EC4899"
+        android:pathData="M130,65 h 20 v 65 h -20 z" />
+    <path
+        android:fillColor="#D05AB3"
+        android:pathData="M160,75 h 20 v 55 h -20 z" />
+    <path
+        android:fillColor="#D05AB3"
+        android:pathData="M190,85 h 20 v 45 h -20 z" />
+    <path
+        android:fillColor="#D05AB3"
+        android:pathData="M220,95 h 20 v 35 h -20 z" />
+
+</vector>

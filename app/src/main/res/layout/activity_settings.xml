@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F9F7FF"
+    tools:context=".SettingsActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="24dp">
+
+        <!-- Top Bar -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp">
+
+            <ImageButton
+                android:id="@+id/back_button"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/upload_back_button_background"
+                android:src="@drawable/ic_arrow_back" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:text="SETTINGS"
+                android:textColor="#6A45DE"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+        </RelativeLayout>
+
+        <!-- Preferences -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="16dp"
+            android:text="PREFERENCES"
+            android:textColor="#6A45DE"
+            android:textStyle="bold"/>
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginTop="8dp"
+            app:cardBackgroundColor="@android:color/white"
+            app:cardCornerRadius="20dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <RelativeLayout
+                    android:id="@+id/help_center_button"
+                    style="@style/SettingsItem"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground">
+                     <ImageView
+                        android:id="@+id/help_center_icon"
+                        style="@style/SettingsIcon"
+                        android:src="@drawable/ic_help_center"/>
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="16dp"
+                        android:layout_toEndOf="@id/help_center_icon"
+                        android:orientation="vertical">
+                        <TextView style="@style/SettingsTextTitle" android:text="Help Center"/>
+                    </LinearLayout>
+                    <ImageView style="@style/SettingsArrow"/>
+                </RelativeLayout>
+
+                <View style="@style/SettingsDivider"/>
+
+                 <RelativeLayout
+                    android:id="@+id/privacy_policy_button"
+                    style="@style/SettingsItem"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground">
+                     <ImageView
+                        android:id="@+id/privacy_policy_icon"
+                        style="@style/SettingsIcon"
+                        android:src="@drawable/ic_privacy_shield"/>
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="16dp"
+                        android:layout_toEndOf="@id/privacy_policy_icon"
+                        android:orientation="vertical">
+                        <TextView style="@style/SettingsTextTitle" android:text="Privacy &amp; Policy"/>
+                    </LinearLayout>
+                    <ImageView style="@style/SettingsArrow"/>
+                </RelativeLayout>
+
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Security & Privacy -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="24dp"
+            android:text="SECURITY"
+            android:textColor="#6A45DE" 
+            android:textStyle="bold"/>
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginTop="8dp"
+            app:cardBackgroundColor="@android:color/white"
+            app:cardCornerRadius="20dp">
+             <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <RelativeLayout
+                    android:id="@+id/change_password_button"
+                    style="@style/SettingsItem"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground">
+                     <ImageView
+                        android:id="@+id/change_password_icon"
+                        style="@style/SettingsIcon"
+                        android:src="@drawable/ic_change_password"/>
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="16dp"
+                        android:layout_toEndOf="@id/change_password_icon"
+                        android:orientation="vertical">
+                        <TextView style="@style/SettingsTextTitle" android:text="Change Password"/>
+                    </LinearLayout>
+                    <ImageView style="@style/SettingsArrow"/>
+                </RelativeLayout>
+
+                 <View style="@style/SettingsDivider"/>
+
+                 <RelativeLayout
+                    android:id="@+id/data_management_button"
+                    style="@style/SettingsItem"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground">
+                     <ImageView
+                        android:id="@+id/data_management_icon"
+                        style="@style/SettingsIcon"
+                        android:src="@drawable/ic_data_management"/>
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="16dp"
+                        android:layout_toEndOf="@id/data_management_icon"
+                        android:orientation="vertical">
+                        <TextView style="@style/SettingsTextTitle" android:text="Data Management"/>
+                    </LinearLayout>
+                    <ImageView style="@style/SettingsArrow"/>
+                </RelativeLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Support -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="24dp"
+            android:text="SUPPORT"
+            android:textColor="#6A45DE" 
+            android:textStyle="bold"/>
+        
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginTop="8dp"
+            app:cardBackgroundColor="@android:color/white"
+            app:cardCornerRadius="20dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <RelativeLayout
+                    android:id="@+id/about_us_button"
+                    style="@style/SettingsItem"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        style="@style/SettingsTextTitle" 
+                        android:text="About Us"/>
+                    <ImageView style="@style/SettingsArrow"/>
+                </RelativeLayout>
+
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+        
+        <!-- Logout -->
+        <Button
+            android:id="@+id/logout_button_settings"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="16dp"
+            android:background="@drawable/logout_button_background"
+            android:text="Logout"
+            android:textColor="@android:color/white"/>
+
+    </LinearLayout>
+</ScrollView>

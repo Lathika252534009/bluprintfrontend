@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GridLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/month_grid"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:columnCount="7"
+    android:useDefaultMargins="true"
+    android:padding="8dp">
+
+    <!-- Weekday headers -->
+    <TextView style="@style/CalendarDay" android:text="SUN" />
+    <TextView style="@style/CalendarDay" android:text="MON" />
+    <TextView style="@style/CalendarDay" android:text="TUE" />
+    <TextView style="@style/CalendarDay" android:text="WED" />
+    <TextView style="@style/CalendarDay" android:text="THU" />
+    <TextView style="@style/CalendarDay" android:text="FRI" />
+    <TextView style="@style/CalendarDay" android:text="SAT" />
+
+    <!-- Dates will be added programmatically -->
+
+</GridLayout>
