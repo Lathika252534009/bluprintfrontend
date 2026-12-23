@@ -1,0 +1,12 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Node / Playwright local installs & transient media
+node_modules/
+reports/playwright-html/
+reports/playwright-results.json
+*.png
+*.webm
+*.zip
+.pytest_cache/

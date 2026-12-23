@@ -1,0 +1,95 @@
+name: Mobile Application Automated Testing
+
+on:
+  push:
+    branches: [master, main]
+    paths:
+      - 'app/**'
+      - 'gradle/**'
+      - 'testing/mobile/**'
+      - '.github/workflows/mobile-testing.yml'
+  pull_request:
+    branches: [master, main]
+  workflow_dispatch:
+    inputs:
+      run_android_build:
+        description: 'Build debug APK and run JVM unit tests'
+        type: boolean
+        default: true
+
+jobs:
+  mobile-static-and-registry:
+    name: Mobile Registry & Static Verification (300 Cases)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Verify 300 mobile test cases, manifest, and R.id selectors
+        run: python testing/mobile/verify_mobile_static.py
+
+      - name: Syntax-check Appium test suite Python files
+        run: |
+          python -m py_compile \
+            testing/mobile/generate_test_cases.py \
+            testing/mobile/verify_mobile_static.py \
+            testing/mobile/appium/conftest.py \
+            testing/mobile/appium/pages/base_page.py \
+            testing/mobile/appium/pages/blueprint_pages.py \
+            testing/mobile/appium/test_auth_session.py \
+            testing/mobile/appium/test_navigation_profile.py \
+            testing/mobile/appium/test_workflows_and_resilience.py
+
+      - name: Publish Mobile QA Summary
+        run: |
+          {
+            echo "### Mobile Testing Workflow Summary"
+            echo "- Verified **300 unique mobile test cases** (\`MOB-001\`–\`MOB-300\`), \`AndroidManifest.xml\`, and all 38 Appium/Espresso resource IDs."
+            echo "- **Limitation:** Live Appium UiAutomator2 UI tests and Espresso \`connectedDebugAndroidTest\` require a physical Android device or emulator with hardware acceleration plus the external PHP/MariaDB backend (not hosted in this repo)."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload mobile test registry & defect log
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-qa-artifacts
+          path: |
+            testing/mobile/test_cases_mobile_300.json
+            testing/mobile/test_cases_mobile_300.csv
+            testing/defects/mobile_defects.md
+          retention-days: 14
+
+  android-jvm-build:
+    name: Android Debug Build & JVM Unit Tests
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' && inputs.run_android_build == true
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
+      - name: Run JVM unit tests and assemble debug APK
+        run: ./gradlew testDebugUnitTest assembleDebug
+
+      - name: Upload unit test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-junit-reports
+          path: app/build/test-results/testDebugUnitTest/
+          retention-days: 14

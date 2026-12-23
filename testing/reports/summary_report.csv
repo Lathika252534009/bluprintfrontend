@@ -1,0 +1,5 @@
+suite_key,suite_name,total_cases,executed,passed,failed,blocked,not_executed,pass_percentage
+mobile,Mobile Application Testing,300,0,0,0,0,300,0.0
+website,Website Testing,300,0,0,0,0,300,0.0
+security,Security Testing,300,0,0,0,0,300,0.0
+performance,Load and Performance Testing,300,0,0,0,0,300,0.0

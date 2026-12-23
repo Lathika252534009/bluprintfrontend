@@ -1,0 +1,64 @@
+{
+  "project": "Blueprint (Blueprint2)",
+  "repository": "https://github.com/Lathika252534009/bluprintfrontend.git",
+  "generated_at_utc": "2026-12-23T09:45:45Z",
+  "totals": {
+    "total": 1200,
+    "executed": 0,
+    "passed": 0,
+    "failed": 0,
+    "blocked": 0,
+    "not_executed": 1200
+  },
+  "suites": [
+    {
+      "suite_key": "mobile",
+      "suite_name": "Mobile Application Testing",
+      "total_cases": 300,
+      "executed": 0,
+      "passed": 0,
+      "failed": 0,
+      "blocked": 0,
+      "not_executed": 300,
+      "pass_percentage": 0.0
+    },
+    {
+      "suite_key": "website",
+      "suite_name": "Website Testing",
+      "total_cases": 300,
+      "executed": 0,
+      "passed": 0,
+      "failed": 0,
+      "blocked": 0,
+      "not_executed": 300,
+      "pass_percentage": 0.0
+    },
+    {
+      "suite_key": "security",
+      "suite_name": "Security Testing",
+      "total_cases": 300,
+      "executed": 0,
+      "passed": 0,
+      "failed": 0,
+      "blocked": 0,
+      "not_executed": 300,
+      "pass_percentage": 0.0
+    },
+    {
+      "suite_key": "performance",
+      "suite_name": "Load and Performance Testing",
+      "total_cases": 300,
+      "executed": 0,
+      "passed": 0,
+      "failed": 0,
+      "blocked": 0,
+      "not_executed": 300,
+      "pass_percentage": 0.0
+    }
+  ],
+  "notes": [
+    "Initial test-case workbook status is Not Executed until live runners produce results.",
+    "Static offline validators verified registries, routes, resource IDs, DOM sinks, and read-only PHP evidence.",
+    "No credentials, passwords, or secrets are included in this report."
+  ]
+}

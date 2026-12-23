@@ -1,0 +1,8 @@
+Unit 1: Database Design and Normalization
+Explain functional dependencies and Boyce-Codd Normal Form (BCNF).
+Define primary key, candidate key, and foreign key constraints.
+
+Unit 2: Algorithm Analysis and Design
+Explain the Travelling Salesman Problem using dynamic programming.
+Define brute force technique and greedy strategy.
+Compare backtracking and branch-and-bound approaches.

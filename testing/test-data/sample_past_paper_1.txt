@@ -1,0 +1,6 @@
+Sample Question Paper 1 (Synthetic QA Data)
+1. Define brute force technique with an example.
+2. Explain functional dependencies and BCNF normalization in DBMS.
+3. Compare backtracking and branch-and-bound algorithms.
+4. Describe the role of indexing in relational databases.
+5. Analyze the time complexity of divide-and-conquer algorithms.

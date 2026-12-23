@@ -1,0 +1,92 @@
+name: Website Automated Testing
+
+on:
+  push:
+    branches: [master, main]
+    paths:
+      - 'web-app/**'
+      - 'testing/web/**'
+      - '.github/workflows/website-testing.yml'
+  pull_request:
+    branches: [master, main]
+  workflow_dispatch:
+    inputs:
+      run_all_browsers:
+        description: 'Run Playwright across Chromium, Firefox, and WebKit'
+        type: boolean
+        default: false
+
+jobs:
+  web-build-and-playwright:
+    name: Web Build, Static Checks & Playwright E2E
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: web-app/package-lock.json
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install web-app dependencies
+        run: npm --prefix web-app ci
+
+      - name: Type-check web-app
+        run: npm --prefix web-app run lint
+
+      - name: Build production bundle
+        run: npm --prefix web-app run build
+
+      - name: Verify 300 web test cases, routes, DOM sinks, and bundle budget
+        run: python testing/web/verify_web_static.py
+
+      - name: Install Playwright test runner and browsers
+        working-directory: testing/web
+        run: |
+          npm install
+          if [ "${{ inputs.run_all_browsers }}" = "true" ]; then
+            npx playwright install --with-deps chromium firefox webkit
+          else
+            npx playwright install --with-deps chromium
+          fi
+
+      - name: Run Playwright E2E tests (mocked PHP API contracts)
+        working-directory: testing/web
+        env:
+          CI: 'true'
+        run: |
+          if [ "${{ inputs.run_all_browsers }}" = "true" ]; then
+            npx playwright test --project=chromium --project=firefox --project=webkit
+          else
+            npx playwright test --project=chromium
+          fi
+
+      - name: Publish Website QA Summary
+        if: always()
+        run: |
+          {
+            echo "### Website Automated Testing Summary"
+            echo "- Type-checked & built \`web-app/dist/\`."
+            echo "- Verified **300 unique web test cases** (\`WEB-001\`–\`WEB-300\`), 28 routes, and bundle gzip budget."
+            echo "- Executed Playwright E2E specs against intercepted/mocked PHP API contracts (live PHP/MariaDB backend is hosted outside this repo)."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload Playwright reports and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-playwright-reports
+          path: |
+            testing/reports/playwright-html/
+            testing/reports/playwright-results.json
+            testing/web/test_cases_web_300.json
+            testing/web/test_cases_web_300.csv
+          retention-days: 14

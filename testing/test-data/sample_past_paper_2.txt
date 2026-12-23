@@ -1,0 +1,6 @@
+Sample Question Paper 2 (Synthetic QA Data)
+1. Explain the Travelling Salesman Problem using dynamic programming.
+2. Define primary key, candidate key, and foreign key constraints.
+3. Explain functional dependencies and Boyce-Codd Normal Form (BCNF).
+4. Discuss how greedy algorithms solve shortest-path problems.
+5. Compare backtracking and branch-and-bound approaches for combinatorial search.

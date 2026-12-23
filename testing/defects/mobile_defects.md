@@ -1,0 +1,16 @@
+# Mobile Application Defect Log (`com.example.blueprint`)
+
+All defects below were discovered during static inspection and test design **without modifying** any file under `app/`.
+
+| ID | Severity | Component / File | Description | Impact | Related Tests |
+|---|---|---|---|---|---|
+| **DEF-MOB-001** | High | `app/src/main/java/com/example/blueprint/SettingsActivity.java` (lines 53–57) | `logout_button_settings` starts `LoginActivity` with `NEW_TASK \| CLEAR_TASK` **without** clearing `SharedPreferences("user_session")`. | Stored `user_id` persists after logout and continues to be injected by `RetrofitClient` on subsequent requests. | `MOB-049`, `MOB-053` |
+| **DEF-MOB-002** | Medium | `app/src/main/java/com/example/blueprint/MainActivity.java` (lines 23–30) | Splash screen always launches `WelcomeActivity` without checking whether `user_session.user_id > 0`. | Logged-in users must re-traverse Welcome/Login on every cold launch. | `MOB-056` |
+| **DEF-MOB-003** | Medium | `RetrofitClient.java` (line 23), `ProfileActivity.java` (line 37), `SavedFileAdapter.java` | Hardcoded LAN IP addresses (`10.106.203.6` duplicated across classes, plus stale rewrite IP in `SavedFileAdapter`). | App breaks immediately whenever the host PC changes Wi-Fi networks or when run on an Android emulator (requires `10.0.2.2`). | `MOB-080`, `MOB-170`, `MOB-278` |
+| **DEF-MOB-004** | High | `app/src/main/AndroidManifest.xml` (line 59) | `EditProfileActivity` declares `android:exported="true"` with no permission or intent filter. | External apps/ADB can launch `EditProfileActivity` directly, bypassing the normal login flow. | `MOB-084`, `MOB-085` |
+| **DEF-MOB-005** | High | `SavedItem.java` vs `C:\xampp\htdocs\blueprint\api\saved.php` | Android `SavedItem` maps `created_at`, whereas `api/saved.php` returns `saved_at`. | Saved item timestamps display blank/`null` in `SavedFileAdapter`. | `MOB-133` |
+| **DEF-MOB-006** | Critical | `ScheduleApiService.java`, `ApiService.java` (lines 114–119) | `ScheduleApiService` calls `schedules.php` (404) and `ApiService` calls `api/schedule.php` + `api/update_schedule_status.php` (404). The actual PHP endpoint is `api/schedules.php`. | Server-side study plan synchronization fails with HTTP 404 on Android. | `MOB-167`, `MOB-168` |
+| **DEF-MOB-007** | High | `app/src/main/AndroidManifest.xml` (line 24) | `android:usesCleartextTraffic="true"` enabled globally. | Credentials (`login.php`/`signup.php`) and `User-Id` headers travel unencrypted over HTTP on local/untrusted networks. | `MOB-297` |
+| **DEF-MOB-008** | Medium | `app/src/main/AndroidManifest.xml` (line 16) | `android:allowBackup="true"` enabled without excluding `user_session` prefs. | Private session preferences may be included in device/cloud backups. | `MOB-298` |
+| **DEF-MOB-009** | Low | `app/build.gradle.kts` (lines 55–56) | Duplicate dependency declaration: `com.google.mlkit:language-id:17.0.5` listed twice. | Minor build configuration hygiene issue. | Static inspection |
+| **DEF-MOB-010** | Medium | `SubscriptionActivity.java` (lines 62–79) | Uses `setContentView(R.layout.payment_methods_layout)` directly inside the Activity and calls `recreate()` for Back. | Loses smooth fragment/back-stack handling and reloads billing client unnecessarily. | `MOB-092` |
