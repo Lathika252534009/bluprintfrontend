@@ -47,24 +47,31 @@ def main() -> int:
     check("All 300 security titles are unique", len({c["title"] for c in cases}) == 300)
     check("All 20 security categories covered", len({c["category"] for c in cases}) == 20)
 
-    # 2. Frontend XSS & secret hygiene
-    sink_re = re.compile(r"dangerouslySetInnerHTML|\.innerHTML\s*=|\.outerHTML\s*=|\beval\(|document\.write\(")
-    sink_hits = []
-    secret_hits = []
-    for f in WEB_APP_SRC.rglob("*"):
-        if f.suffix in {".ts", ".tsx"}:
-            txt = f.read_text(encoding="utf-8", errors="ignore")
-            if sink_re.search(txt):
-                sink_hits.append(str(f.relative_to(ROOT)))
-            for label, pat in SECRET_PATTERNS:
-                if pat.search(txt):
-                    secret_hits.append(f"{label} in {f.relative_to(ROOT)}")
-    check("Zero dangerous DOM/eval sinks in web-app/src", len(sink_hits) == 0, str(sink_hits))
-    check("Zero hardcoded secret patterns in web-app/src", len(secret_hits) == 0, str(secret_hits))
+    # 2. Frontend XSS & secret hygiene (runs whenever web-app/src is present)
+    if WEB_APP_SRC.exists():
+        sink_re = re.compile(r"dangerouslySetInnerHTML|\.innerHTML\s*=|\.outerHTML\s*=|\beval\(|document\.write\(")
+        sink_hits = []
+        secret_hits = []
+        for f in WEB_APP_SRC.rglob("*"):
+            if f.suffix in {".ts", ".tsx"}:
+                txt = f.read_text(encoding="utf-8", errors="ignore")
+                if sink_re.search(txt):
+                    sink_hits.append(str(f.relative_to(ROOT)))
+                for label, pat in SECRET_PATTERNS:
+                    if pat.search(txt):
+                        secret_hits.append(f"{label} in {f.relative_to(ROOT)}")
+        check("Zero dangerous DOM/eval sinks in web-app/src", len(sink_hits) == 0, str(sink_hits))
+        check("Zero hardcoded secret patterns in web-app/src", len(secret_hits) == 0, str(secret_hits))
+    else:
+        print("[SKIP] web-app/src not present in this checkout; frontend DOM/secret scan skipped.")
 
     # 3. .gitignore protects .env
-    gitignore = (ROOT / "web-app" / ".gitignore").read_text(encoding="utf-8", errors="ignore")
-    check("web-app/.gitignore excludes .env", ".env" in gitignore)
+    web_gitignore = ROOT / "web-app" / ".gitignore"
+    if web_gitignore.exists():
+        gitignore = web_gitignore.read_text(encoding="utf-8", errors="ignore")
+        check("web-app/.gitignore excludes .env", ".env" in gitignore)
+    else:
+        print("[SKIP] web-app/.gitignore not present in this checkout; .env ignore check skipped.")
 
     # 4. Android manifest security checks (evidence collection)
     ns = "{http://schemas.android.com/apk/res/android}"

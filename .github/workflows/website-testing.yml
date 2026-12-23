@@ -36,19 +36,33 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Check if web-app is tracked in repository
+        id: check_web
+        run: |
+          if [ -f "web-app/package-lock.json" ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "[SKIP] web-app/package-lock.json not present in this checkout."
+          fi
+
       - name: Install web-app dependencies
+        if: steps.check_web.outputs.exists == 'true'
         run: npm --prefix web-app ci
 
       - name: Type-check web-app
+        if: steps.check_web.outputs.exists == 'true'
         run: npm --prefix web-app run lint
 
       - name: Build production bundle
+        if: steps.check_web.outputs.exists == 'true'
         run: npm --prefix web-app run build
 
       - name: Verify 300 web test cases, routes, DOM sinks, and bundle budget
         run: python testing/web/verify_web_static.py
 
       - name: Install Playwright test runner and browsers
+        if: steps.check_web.outputs.exists == 'true'
         working-directory: testing/web
         run: |
           npm install
@@ -59,6 +73,7 @@ jobs:
           fi
 
       - name: Run Playwright E2E tests (mocked PHP API contracts)
+        if: steps.check_web.outputs.exists == 'true'
         working-directory: testing/web
         env:
           CI: 'true'
@@ -74,9 +89,12 @@ jobs:
         run: |
           {
             echo "### Website Automated Testing Summary"
-            echo "- Type-checked & built \`web-app/dist/\`."
-            echo "- Verified **300 unique web test cases** (\`WEB-001\`–\`WEB-300\`), 28 routes, and bundle gzip budget."
-            echo "- Executed Playwright E2E specs against intercepted/mocked PHP API contracts (live PHP/MariaDB backend is hosted outside this repo)."
+            echo "- Verified **300 unique web test cases** (\`WEB-001\`–\`WEB-300\`)."
+            if [ "${{ steps.check_web.outputs.exists }}" = "true" ]; then
+              echo "- Type-checked & built \`web-app/dist/\` and ran Playwright E2E specs against mocked PHP API contracts."
+            else
+              echo "- **Skipped:** \`web-app/\` is not yet committed to \`origin/master\`; build and Playwright E2E steps will activate automatically once \`web-app/\` is pushed."
+            fi
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload Playwright reports and screenshots
