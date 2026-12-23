@@ -24,7 +24,18 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Check if web-app is tracked in repository
+        id: check_web
+        run: |
+          if [ -f "web-app/package-lock.json" ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "[SKIP] web-app/package-lock.json not present in this checkout."
+          fi
+
       - name: Set up Node.js 20
+        if: steps.check_web.outputs.exists == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: '20'
@@ -35,16 +46,6 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-
-      - name: Check if web-app is tracked in repository
-        id: check_web
-        run: |
-          if [ -f "web-app/package-lock.json" ]; then
-            echo "exists=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "exists=false" >> "$GITHUB_OUTPUT"
-            echo "[SKIP] web-app/package-lock.json not present in this checkout."
-          fi
 
       - name: Install web-app dependencies
         if: steps.check_web.outputs.exists == 'true'
