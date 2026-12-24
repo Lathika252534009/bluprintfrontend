@@ -63,7 +63,8 @@ test.describe('Dashboard, Navigation & Routing (WEB-049..WEB-084)', () => {
     await expect(page.getByRole('heading', { name: /Welcome back, lathi/i })).toBeVisible();
     await expect(page.getByText('Syllabi & Scans')).toBeVisible();
     await expect(page.getByText('Past Papers').first()).toBeVisible();
-    await expect(page.getByText('Exam Prep Tips')).toBeVisible();
+    await expect(page.getByRole('cell', { name: 'Exam Prep Tips' })).toBeVisible();
+    await expect(page.getByRole('link', { name: /Exam Prep Tips/ })).toBeVisible();
   });
 
   test('WEB-061: unknown route shows NotFoundPage', async ({ page }) => {
@@ -79,6 +80,6 @@ test.describe('Dashboard, Navigation & Routing (WEB-049..WEB-084)', () => {
     );
     await page.goto('/dashboard');
     await expect(page.getByRole('alert')).toContainText('Saved Items');
-    await expect(page.getByText('Exam Prep Tips')).toBeVisible();
+    await expect(page.getByRole('cell', { name: 'Exam Prep Tips' })).toBeVisible();
   });
 });

@@ -4,6 +4,7 @@ __pycache__/
 
 # Node / Playwright local installs & transient media
 node_modules/
+test-results/
 reports/playwright-html/
 reports/playwright-results.json
 *.png

@@ -12,7 +12,7 @@ test.describe('Responsive, Accessibility, Security & Performance UX (WEB-229..WE
 
   test('WEB-260..262: login form has proper semantic h1, labels, and autocomplete', async ({ page }) => {
     await page.goto('/login');
-    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.getByRole('heading', { name: 'Login', level: 1 })).toBeVisible();
     await expect(page.getByLabel('Email')).toHaveAttribute('autocomplete', 'email');
     await expect(page.getByLabel('Password', { exact: true })).toHaveAttribute('type', 'password');
     await expect(page.getByLabel('Password', { exact: true })).toHaveAttribute('autocomplete', 'current-password');
