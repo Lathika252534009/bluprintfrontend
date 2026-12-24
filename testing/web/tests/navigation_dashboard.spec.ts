@@ -38,7 +38,7 @@ async function seedSessionAndMocks(page: import('@playwright/test').Page) {
     route.fulfill({
       status: 200,
       contentType: 'application/json',
-      body: JSON.stringify({ status: 200, data: [{ id: 3, user_id: 10, file_name: 'paper1.pdf', file_path: '../uploads/past_papers/paper1.pdf', ocr_text: 'Define normalization?', uploaded_at: '2026-12-22 10:10:00' }] }),
+      body: JSON.stringify({ status: 'success', data: [{ id: 3, user_id: 10, file_name: 'paper1.pdf', file_path: '../uploads/past_papers/paper1.pdf', ocr_text: 'Define normalization?', uploaded_at: '2026-12-22 10:10:00' }] }),
     })
   );
   await page.route('**/blueprint/api/saved.php**', (route) =>

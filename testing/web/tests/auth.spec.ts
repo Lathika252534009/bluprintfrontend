@@ -55,7 +55,7 @@ test.describe('Website Launch, Auth & Session Handling (WEB-001..WEB-048)', () =
         body: JSON.stringify({ status: 'success', data: mockProfile }),
       });
     });
-    await page.route('**/blueprint/api/{scan,syllabus_upload,past_papers,saved,forums}.php**', async (route) => {
+    await page.route(/\/blueprint\/api\/(scan|syllabus_upload|past_papers|saved|forums)\.php/, async (route) => {
       await route.fulfill({
         status: 200,
         contentType: 'application/json',
@@ -65,7 +65,7 @@ test.describe('Website Launch, Auth & Session Handling (WEB-001..WEB-048)', () =
 
     await page.goto('/login');
     await page.getByLabel('Email').fill('  qa.student@example.com  ');
-    await page.getByLabel('Password').fill('ValidPass@1');
+    await page.getByLabel('Password', { exact: true }).fill('ValidPass@1');
     await page.getByRole('button', { name: 'Login' }).click();
 
     await expect(page).toHaveURL(/\/dashboard$/);
@@ -78,7 +78,7 @@ test.describe('Website Launch, Auth & Session Handling (WEB-001..WEB-048)', () =
     await page.goto('/signup');
     await page.getByLabel('Username').fill('QAUser');
     await page.getByLabel('Email').fill('qa.new@example.com');
-    await page.getByLabel('Password').fill('weak');
+    await page.getByLabel('Password', { exact: true }).fill('weak');
     await page.getByLabel('Phone Number').fill('9876543210');
     await page.getByLabel('Institution').fill('SIMATS');
     await page.getByLabel('Class / Department').fill('MCA');

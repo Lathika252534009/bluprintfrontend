@@ -14,8 +14,8 @@ test.describe('Responsive, Accessibility, Security & Performance UX (WEB-229..WE
     await page.goto('/login');
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.getByLabel('Email')).toHaveAttribute('autocomplete', 'email');
-    await expect(page.getByLabel('Password')).toHaveAttribute('type', 'password');
-    await expect(page.getByLabel('Password')).toHaveAttribute('autocomplete', 'current-password');
+    await expect(page.getByLabel('Password', { exact: true })).toHaveAttribute('type', 'password');
+    await expect(page.getByLabel('Password', { exact: true })).toHaveAttribute('autocomplete', 'current-password');
   });
 
   test('WEB-289: heavy OCR/PDF libraries are NOT loaded on /login', async ({ page }) => {
@@ -34,10 +34,21 @@ test.describe('Responsive, Accessibility, Security & Performance UX (WEB-229..WE
     await page.route('**/blueprint/api/**', (route) =>
       route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ status: 'success', data: [] }) })
     );
+    await page.route('**/blueprint/api/profile.php**', (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          status: 'success',
+          data: { id: 10, username: 'lathi', email: 'qa@example.com' },
+        }),
+      })
+    );
     await page.goto('/login');
     await page.getByLabel('Email').fill('qa@example.com');
-    await page.getByLabel('Password').fill('SuperSecret@99');
+    await page.getByLabel('Password', { exact: true }).fill('SuperSecret@99');
     await page.getByRole('button', { name: 'Login' }).click();
+    await expect(page).toHaveURL(/\/dashboard$/);
     const storageDump = await page.evaluate(() => JSON.stringify({ ...localStorage, ...sessionStorage }));
     expect(storageDump).not.toContain('SuperSecret@99');
   });

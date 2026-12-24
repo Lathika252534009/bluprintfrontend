@@ -43,9 +43,9 @@ test.describe('Core Workflows, API Contracts & Resilience (WEB-085..WEB-228)', (
 
     await page.goto('/blueprint/generate');
     await expect(page.getByText('Freq line 1')).toBeVisible();
-    await page.getByRole('button', { name: 'Important' }).click();
+    await page.getByRole('tab', { name: 'Important' }).click();
     await expect(page.getByText('Important line 1')).toBeVisible();
-    await page.getByRole('button', { name: 'Predicted' }).click();
+    await page.getByRole('tab', { name: 'Predicted' }).click();
     await expect(page.getByText('Predicted line 1')).toBeVisible();
     expect(callCount).toBe(1);
   });
