@@ -34,7 +34,7 @@ import retrofit2.Response;
 
 public class ProfileActivity extends AppCompatActivity {
 
-    private static final String BASE_URL = "http://10.231.115.6/blueprint/";
+    private static final String BASE_URL = "http://10.106.203.6/blueprint/";
 
     private ImageView avatarImageView;
     private TextView usernameTextView;

@@ -19,7 +19,7 @@ public class SavedItem {
     @SerializedName("file_url")
     private String fileUrl;
 
-    @SerializedName("created_at")
+    @SerializedName(value = "saved_at", alternate = {"created_at"})
     private String createdAt;
 
     @SerializedName("frequency")

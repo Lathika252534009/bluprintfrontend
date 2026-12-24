@@ -20,7 +20,7 @@ public class RetrofitClient {
     // Make sure this IP address is correct for your local server.
     // For Android Emulator, use 10.0.2.2
     // For physical device on same network, use your PC's IP (e.g., 192.168.1.100)
-    private static final String BASE_URL = "http://192.168.1.10/blueprint/";
+    private static final String BASE_URL = "http://10.106.203.6/blueprint/";
 
     private static Retrofit retrofit;
     private static Context appContext;

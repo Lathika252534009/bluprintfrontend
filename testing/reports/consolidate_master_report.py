@@ -136,7 +136,8 @@ def main() -> int:
     md_text = "\n".join(md_lines) + "\n"
     (out_dir / "master_summary.md").write_text(md_text, encoding="utf-8")
     if args.summary_md:
-        Path(args.summary_md).write_text(md_text, encoding="utf-8")
+        with Path(args.summary_md).open("a", encoding="utf-8") as f:
+            f.write(md_text)
 
     # 2. JSON
     master_json = {

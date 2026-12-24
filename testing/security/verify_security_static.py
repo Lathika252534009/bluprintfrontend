@@ -89,9 +89,9 @@ def main() -> int:
             bp_php = (PHP_DIR / "api" / "blueprints.php").read_text(encoding="utf-8", errors="ignore")
             if "SELECT * FROM blueprints ORDER BY created_at DESC" in bp_php:
                 evidence.append("DEF-SEC-001: api/blueprints.php GET list lacks user_id filter (returns all rows)")
-            if "DELETE FROM blueprints WHERE id = ?" in bp_php:
+            if "DELETE FROM blueprints WHERE id = ? AND user_id = ?" not in bp_php:
                 evidence.append("DEF-SEC-002: api/blueprints.php DELETE lacks user_id ownership predicate")
-            if "UPDATE blueprints SET title = ?, description = ? WHERE id = ?" in bp_php:
+            if "UPDATE blueprints SET title = ?, description = ? WHERE id = ? AND user_id = ?" not in bp_php:
                 evidence.append("DEF-SEC-002: api/blueprints.php PUT lacks user_id ownership predicate")
 
             signup_php = (PHP_DIR / "signup.php").read_text(encoding="utf-8", errors="ignore")

@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bp-primary: #6a45de;
+    --bp-primary-soft: #f5f2ff;
+    --bp-accent: #ec4899;
+    --bp-canvas: #f8f7fc;
+    --bp-surface: #ffffff;
+    --bp-border: #e6e3f0;
+    --bp-ink: #14121f;
+  }
+
+  .dark {
+    --bp-primary: #a681f3;
+    --bp-primary-soft: rgba(166, 129, 243, 0.14);
+    --bp-canvas: #0d0e17;
+    --bp-surface: #151726;
+    --bp-border: #252941;
+    --bp-ink: #f2f0fa;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: var(--bp-canvas);
+    color: var(--bp-ink);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: rgba(106, 69, 222, 0.18);
+    color: inherit;
+  }
+
+  /* Refined, unobtrusive scrollbars */
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(113, 107, 133, 0.24);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(106, 69, 222, 0.42);
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pb-safe {
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  }
+
+  .skeleton-shimmer {
+    background: linear-gradient(
+      90deg,
+      rgba(230, 227, 240, 0.65) 25%,
+      rgba(246, 244, 253, 0.95) 50%,
+      rgba(230, 227, 240, 0.65) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s linear infinite;
+  }
+
+  .dark .skeleton-shimmer {
+    background: linear-gradient(
+      90deg,
+      rgba(37, 41, 65, 0.72) 25%,
+      rgba(50, 56, 86, 0.92) 50%,
+      rgba(37, 41, 65, 0.72) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    .animate-fade-in,
+    .animate-slide-up,
+    .animate-slide-in-right,
+    .animate-scale-in,
+    .skeleton-shimmer {
+      animation: none !important;
+    }
+  }
+}

@@ -390,10 +390,23 @@ jobs:
 
       - name: Consolidate Master QA Report & Downloadable Excel Workbook
         run: |
+          echo "=== Downloaded partial artifacts ==="
+          find downloaded-parts -type f | sort
           python testing/reports/consolidate_master_report.py \
             --parts-dir downloaded-parts \
-            --out-dir master-qa-reports \
-            --summary-md "$GITHUB_STEP_SUMMARY"
+            --out-dir master-qa-reports
+
+      - name: Publish Master Test Report Summary
+        if: always()
+        run: |
+          if [ -f master-qa-reports/master_summary.md ]; then
+            cat master-qa-reports/master_summary.md
+            cat master-qa-reports/master_summary.md >> "$GITHUB_STEP_SUMMARY"
+            echo "Wrote $(wc -c < "$GITHUB_STEP_SUMMARY") bytes to GITHUB_STEP_SUMMARY"
+          else
+            echo "::error::master-qa-reports/master_summary.md was not generated"
+            exit 1
+          fi
 
       - name: Upload blueprint-master-qa-reports (incl. Excel Workbook)
         if: always()

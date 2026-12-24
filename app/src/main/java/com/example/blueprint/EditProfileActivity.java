@@ -146,7 +146,7 @@ public class EditProfileActivity extends AppCompatActivity {
                         if (data.getAvatar_path() != null && !data.getAvatar_path().isEmpty()) {
                             if (editAvatar != null) {
                                 Glide.with(EditProfileActivity.this)
-                                    .load("http://10.91.214.6/blueprint/" + data.getAvatar_path())
+                                    .load("http://10.106.203.6/blueprint/" + data.getAvatar_path())
                                     .circleCrop()
                                     .into(editAvatar);
                             }

@@ -51,6 +51,7 @@ public class SettingsActivity extends AppCompatActivity {
         });
 
         findViewById(R.id.logout_button_settings).setOnClickListener(v -> {
+            getSharedPreferences("user_session", MODE_PRIVATE).edit().clear().apply();
             Intent intent = new Intent(SettingsActivity.this, LoginActivity.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);

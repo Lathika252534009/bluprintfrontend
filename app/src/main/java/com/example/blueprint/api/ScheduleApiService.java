@@ -11,13 +11,13 @@ import retrofit2.http.Query;
 
 public interface ScheduleApiService {
 
-    @GET("schedules.php")
+    @GET("api/schedules.php")
     Call<ScheduleResponse> getSchedule(
             @Header("User-Id") String userId,
             @Query("type") String type
     );
 
-    @POST("schedules.php")
+    @POST("api/schedules.php")
     Call<ApiResponse> saveSchedule(
             @Header("User-Id") String userId,
             @Body SaveScheduleRequest saveScheduleRequest

@@ -54,7 +54,6 @@ dependencies {
     implementation("com.google.android.gms:play-services-mlkit-text-recognition:19.0.0")
     implementation("androidx.cardview:cardview:1.0.0")
     implementation("com.google.mlkit:language-id:17.0.5")
-    implementation("com.google.mlkit:language-id:17.0.5")
     implementation("com.google.mlkit:text-recognition:16.0.0")
     implementation(libs.retrofit)
     implementation(libs.retrofit.converter.gson)
