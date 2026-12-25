@@ -3,6 +3,7 @@ package com.example.blueprint;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -23,11 +24,11 @@ public class NewDiscussionActivity extends AppCompatActivity {
 
     private EditText titleEditText;
     private EditText contentEditText;
+    private CheckBox termsCheckbox;
     private TextView postButton;
 
     private ApiService apiService;
     private SharedPreferences sessionPrefs;
-    private String authToken = "abc123"; // Placeholder auth token
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -37,6 +38,7 @@ public class NewDiscussionActivity extends AppCompatActivity {
         // *** CORRECTED IDs TO MATCH XML LAYOUT ***
         titleEditText = findViewById(R.id.discussion_title_edittext);
         contentEditText = findViewById(R.id.discussion_content_edittext);
+        termsCheckbox = findViewById(R.id.terms_checkbox);
         postButton = findViewById(R.id.post_button);
 
         apiService = RetrofitClient.getApiService();
@@ -50,6 +52,10 @@ public class NewDiscussionActivity extends AppCompatActivity {
 
             if (title.isEmpty() || content.isEmpty()) {
                 Toast.makeText(this, "Title and content cannot be empty", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            if (termsCheckbox != null && !termsCheckbox.isChecked()) {
+                Toast.makeText(this, "Please accept the Community Guidelines before posting.", Toast.LENGTH_SHORT).show();
                 return;
             }
 
@@ -66,7 +72,7 @@ public class NewDiscussionActivity extends AppCompatActivity {
 
         CreateForumRequest request = new CreateForumRequest(title, content);
 
-        apiService.createForum(String.valueOf(userId), authToken, request)
+        apiService.createForum(String.valueOf(userId), "", request)
                 .enqueue(new Callback<ApiResponse>() {
                     @Override
                     public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {

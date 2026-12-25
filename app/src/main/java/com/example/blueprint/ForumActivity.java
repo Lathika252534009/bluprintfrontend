@@ -9,12 +9,14 @@ import android.os.Looper;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.PopupMenu;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -23,6 +25,7 @@ import com.example.blueprint.api.ApiResponse;
 import com.example.blueprint.api.ApiService;
 import com.example.blueprint.api.Forum;
 import com.example.blueprint.api.ForumListResponse;
+import com.example.blueprint.api.ModerationRequest;
 import com.example.blueprint.api.RetrofitClient;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.gson.Gson;
@@ -43,7 +46,6 @@ public class ForumActivity extends AppCompatActivity {
     private List<Forum> forumList = new ArrayList<>();
     private ApiService apiService;
     private SharedPreferences sessionPrefs;
-    private String authToken = "abc123"; // Placeholder auth token
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -53,7 +55,7 @@ public class ForumActivity extends AppCompatActivity {
         forumRecyclerView = findViewById(R.id.forum_recyclerview);
         forumRecyclerView.setLayoutManager(new LinearLayoutManager(this));
 
-        discussionAdapter = new DiscussionAdapter(forumList, this, this::onDiscussionClicked, this::onLikeClicked);
+        discussionAdapter = new DiscussionAdapter(forumList, this, this::onDiscussionClicked, this::onLikeClicked, this::onMoreClicked);
         forumRecyclerView.setAdapter(discussionAdapter);
 
         apiService = RetrofitClient.getApiService();
@@ -133,6 +135,82 @@ public class ForumActivity extends AppCompatActivity {
         likeForum(forum.getId(), position);
     }
 
+    private void onMoreClicked(int position, View anchor) {
+        if (position < 0 || position >= forumList.size()) return;
+        Forum forum = forumList.get(position);
+        int currentUid = sessionPrefs.getInt("user_id", -1);
+
+        PopupMenu menu = new PopupMenu(this, anchor);
+        menu.getMenu().add(0, 1, 0, "Report post");
+        if (forum.getUser_id() > 0 && forum.getUser_id() != currentUid) {
+            menu.getMenu().add(0, 2, 1, "Block user (" + forum.getUsername() + ")");
+        }
+        menu.setOnMenuItemClickListener(item -> {
+            if (item.getItemId() == 1) {
+                reportForum(forum);
+                return true;
+            } else if (item.getItemId() == 2) {
+                confirmBlockUser(forum.getUser_id(), forum.getUsername());
+                return true;
+            }
+            return false;
+        });
+        menu.show();
+    }
+
+    private void reportForum(Forum forum) {
+        int userId = sessionPrefs.getInt("user_id", -1);
+        if (userId <= 0) return;
+        String[] reasons = {"Spam or misleading", "Harassment or abuse", "Hate speech or offensive", "Other inappropriate content"};
+        new AlertDialog.Builder(this)
+                .setTitle("Report Discussion")
+                .setItems(reasons, (dialog, which) ->
+                        apiService.moderateForum(String.valueOf(userId), ModerationRequest.report("forum", forum.getId(), reasons[which]))
+                                .enqueue(new Callback<ApiResponse>() {
+                                    @Override
+                                    public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
+                                        Toast.makeText(ForumActivity.this,
+                                                response.isSuccessful() ? "Post reported for moderator review within 24 hours." : "Failed to submit report.",
+                                                Toast.LENGTH_LONG).show();
+                                    }
+
+                                    @Override
+                                    public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {
+                                        Toast.makeText(ForumActivity.this, "Network error while reporting post.", Toast.LENGTH_SHORT).show();
+                                    }
+                                }))
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+
+    private void confirmBlockUser(int targetUserId, String username) {
+        int userId = sessionPrefs.getInt("user_id", -1);
+        if (userId <= 0 || targetUserId <= 0) return;
+        new AlertDialog.Builder(this)
+                .setTitle("Block " + username + "?")
+                .setMessage("Posts and replies from this user will be hidden from your forum feed immediately.")
+                .setNegativeButton("Cancel", null)
+                .setPositiveButton("Block", (dialog, which) ->
+                        apiService.moderateForum(String.valueOf(userId), ModerationRequest.block(targetUserId))
+                                .enqueue(new Callback<ApiResponse>() {
+                                    @Override
+                                    public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
+                                        if (response.isSuccessful()) {
+                                            Toast.makeText(ForumActivity.this, username + " has been blocked.", Toast.LENGTH_SHORT).show();
+                                            loadForums();
+                                        } else {
+                                            Toast.makeText(ForumActivity.this, "Failed to block user.", Toast.LENGTH_SHORT).show();
+                                        }
+                                    }
+
+                                    @Override
+                                    public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {
+                                        Toast.makeText(ForumActivity.this, "Network error while blocking user.", Toast.LENGTH_SHORT).show();
+                                    }
+                                }))
+                .show();
+    }
+
     private void loadForums() {
         int userId = sessionPrefs.getInt("user_id", -1);
         if (userId == -1) {
@@ -140,7 +218,7 @@ public class ForumActivity extends AppCompatActivity {
             return;
         }
 
-        apiService.getForums(String.valueOf(userId), authToken).enqueue(new Callback<ForumListResponse>() {
+        apiService.getForums(String.valueOf(userId), "").enqueue(new Callback<ForumListResponse>() {
             @Override
             public void onResponse(@NonNull Call<ForumListResponse> call, @NonNull Response<ForumListResponse> response) {
                 if (response.isSuccessful() && response.body() != null && "success".equals(response.body().getStatus())) {
@@ -178,7 +256,7 @@ public class ForumActivity extends AppCompatActivity {
         int userId = sessionPrefs.getInt("user_id", -1);
         if (userId == -1) return;
 
-        apiService.likeForum(String.valueOf(userId), authToken, forumId).enqueue(new Callback<com.example.blueprint.api.ApiResponse>() {
+        apiService.likeForum(String.valueOf(userId), "", forumId).enqueue(new Callback<com.example.blueprint.api.ApiResponse>() {
             @Override
             public void onResponse(@NonNull Call<com.example.blueprint.api.ApiResponse> call, @NonNull Response<com.example.blueprint.api.ApiResponse> response) {
                 if (response.isSuccessful() && response.body() != null && "success".equals(response.body().getStatus())) {
@@ -215,12 +293,14 @@ class DiscussionAdapter extends RecyclerView.Adapter<DiscussionAdapter.Discussio
     private Context context;
     private OnDiscussionClickListener discussionClickListener;
     private OnLikeClickListener likeClickListener;
+    private OnMoreClickListener moreClickListener;
 
-    public DiscussionAdapter(List<Forum> forums, Context context, OnDiscussionClickListener discussionClickListener, OnLikeClickListener likeClickListener) {
+    public DiscussionAdapter(List<Forum> forums, Context context, OnDiscussionClickListener discussionClickListener, OnLikeClickListener likeClickListener, OnMoreClickListener moreClickListener) {
         this.forums = forums;
         this.context = context;
         this.discussionClickListener = discussionClickListener;
         this.likeClickListener = likeClickListener;
+        this.moreClickListener = moreClickListener;
     }
 
     @NonNull
@@ -257,6 +337,9 @@ class DiscussionAdapter extends RecyclerView.Adapter<DiscussionAdapter.Discussio
         });
 
         holder.itemView.setOnClickListener(v -> discussionClickListener.onDiscussionClick(holder.getAdapterPosition()));
+        if (holder.moreButton != null && moreClickListener != null) {
+            holder.moreButton.setOnClickListener(v -> moreClickListener.onMoreClick(holder.getAdapterPosition(), v));
+        }
     }
 
     @Override
@@ -270,6 +353,7 @@ class DiscussionAdapter extends RecyclerView.Adapter<DiscussionAdapter.Discussio
         TextView likesCountTextView;
         TextView repliesCountTextView;
         TextView viewsCountTextView;
+        TextView moreButton;
 
         public DiscussionViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -278,6 +362,7 @@ class DiscussionAdapter extends RecyclerView.Adapter<DiscussionAdapter.Discussio
             likesCountTextView = itemView.findViewById(R.id.likes_count);
             repliesCountTextView = itemView.findViewById(R.id.replies_count);
             viewsCountTextView = itemView.findViewById(R.id.views_count);
+            moreButton = itemView.findViewById(R.id.discussion_more_button);
         }
     }
 
@@ -287,5 +372,9 @@ class DiscussionAdapter extends RecyclerView.Adapter<DiscussionAdapter.Discussio
 
     interface OnLikeClickListener {
         void onLikeClick(int position);
+    }
+
+    interface OnMoreClickListener {
+        void onMoreClick(int position, View anchor);
     }
 }

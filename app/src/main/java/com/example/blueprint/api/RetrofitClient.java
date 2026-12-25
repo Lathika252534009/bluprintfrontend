@@ -3,6 +3,7 @@ package com.example.blueprint.api;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+import com.example.blueprint.BuildConfig;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
@@ -16,11 +17,9 @@ import retrofit2.converter.gson.GsonConverterFactory;
 
 public class RetrofitClient {
 
-    // ### IMPORTANT ###
-    // Make sure this IP address is correct for your local server.
-    // For Android Emulator, use 10.0.2.2
-    // For physical device on same network, use your PC's IP (e.g., 192.168.1.100)
-    private static final String BASE_URL = "http://10.106.203.6/blueprint/";
+    // Configured via BuildConfig.API_BASE_URL in app/build.gradle.kts.
+    // Override release URL with: -PBLUEPRINT_API_BASE_URL=https://10.106.203.6/blueprint/
+    private static final String BASE_URL = BuildConfig.API_BASE_URL;
 
     private static Retrofit retrofit;
     private static Context appContext;

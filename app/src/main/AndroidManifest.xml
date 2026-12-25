@@ -60,7 +60,6 @@
         <activity android:name=".EditProfileActivity" android:exported="false" />
         <activity android:name=".ChangePasswordActivity" />
         <activity android:name=".DataManagementActivity" />
-        <activity android:name=".SubscriptionActivity" />
         <activity android:name=".AboutActivity" />
         <activity android:name=".HelpCenterActivity" />
         <activity android:name=".HourlyPlanActivity" />

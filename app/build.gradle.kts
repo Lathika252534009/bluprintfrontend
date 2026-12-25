@@ -6,10 +6,19 @@ android {
     namespace = "com.example.blueprint"
     compileSdk = 36
 
+    val releaseApiBaseUrl = (project.findProperty("BLUEPRINT_API_BASE_URL") as String?)
+        ?.trim()
+        ?.takeIf { it.isNotEmpty() }
+        ?: "https://YOUR-DOMAIN/blueprint/"
+
+    buildFeatures {
+        buildConfig = true
+    }
+
     defaultConfig {
         applicationId = "com.example.blueprint"
         minSdk = 24
-        targetSdk = 35
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0"
 
@@ -17,7 +26,11 @@ android {
     }
 
     buildTypes {
+        debug {
+            buildConfigField("String", "API_BASE_URL", "\"http://10.106.203.6/blueprint/\"")
+        }
         release {
+            buildConfigField("String", "API_BASE_URL", "\"$releaseApiBaseUrl\"")
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -60,7 +73,6 @@ dependencies {
     implementation("com.github.bumptech.glide:glide:4.15.1")
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
     implementation("com.itextpdf:itext7-core:7.2.5")
-    implementation("com.android.billingclient:billing-ktx:6.1.0")
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)

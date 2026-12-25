@@ -27,7 +27,6 @@ function getRouteContext(pathname: string): { section: string; page: string } {
   if (pathname.startsWith('/saved')) return { section: 'Workspace', page: 'Saved Library' };
   if (pathname.startsWith('/profile/edit')) return { section: 'Account', page: 'Edit Profile' };
   if (pathname.startsWith('/profile')) return { section: 'Account', page: 'Profile' };
-  if (pathname.startsWith('/subscription')) return { section: 'Account', page: 'Premium Plan' };
   if (pathname.startsWith('/settings/change-password'))
     return { section: 'Settings', page: 'Change Password' };
   if (pathname.startsWith('/settings/data-management'))

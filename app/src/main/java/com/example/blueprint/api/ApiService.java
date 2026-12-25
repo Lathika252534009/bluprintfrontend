@@ -111,10 +111,10 @@ public interface ApiService {
     Call<ApiResponse> deleteBlueprint(@Query("id") int blueprintId);
 
 
-    // ================= SCHEDULE =================
-    @GET("api/schedule.php")
-    Call<ScheduleResponse> getSchedule(@Header("User-Id") String userId, @Query("day") String dayOfWeek);
+    // ================= ACCOUNT DELETION & MODERATION =================
+    @POST("api/delete_account.php")
+    Call<ApiResponse> deleteAccount(@Header("User-Id") String userId, @Body DeleteAccountRequest request);
 
-    @POST("api/update_schedule_status.php")
-    Call<ApiResponse> updateScheduleStatus(@Body ScheduleRequest request);
+    @POST("api/forum_moderation.php")
+    Call<ApiResponse> moderateForum(@Header("User-Id") String userId, @Body ModerationRequest request);
 }

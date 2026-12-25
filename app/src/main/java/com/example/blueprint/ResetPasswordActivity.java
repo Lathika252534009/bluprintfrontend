@@ -55,11 +55,7 @@ public class ResetPasswordActivity extends AppCompatActivity {
             String confirmPassword = confirmPasswordEditText.getText().toString().trim();
             
             if (validatePasswords(newPassword, confirmPassword)) {
-                // Reset password success
-                Toast.makeText(ResetPasswordActivity.this, "Password reset successfully!", Toast.LENGTH_SHORT).show();
-                // Navigate back to login
-                startActivity(new Intent(ResetPasswordActivity.this, LoginActivity.class));
-                finish();
+                Toast.makeText(ResetPasswordActivity.this, "Password reset via email is not configured yet. Please change your password while signed in via Settings.", Toast.LENGTH_LONG).show();
             }
         });
 

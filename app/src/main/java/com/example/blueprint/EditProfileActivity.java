@@ -59,6 +59,7 @@ public class EditProfileActivity extends AppCompatActivity {
     private ApiService apiService;
     private boolean imageChanged = false;
     private Uri selectedImageUri = null;
+    private String loadedAvatarPath = null;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -142,17 +143,21 @@ public class EditProfileActivity extends AppCompatActivity {
                             if (data.getAcademic_year() != null && !data.getAcademic_year().isEmpty()) academicYear = data.getAcademic_year();
                             editAcademicYear.setText(academicYear);
                         }
-                        // Load existing avatar
-                        if (data.getAvatar_path() != null && !data.getAvatar_path().isEmpty()) {
+                        // Load existing avatar via BuildConfig.API_BASE_URL (10.106.203.6 in debug)
+                        loadedAvatarPath = data.getAvatar_path();
+                        if (loadedAvatarPath != null && !loadedAvatarPath.isEmpty()) {
                             if (editAvatar != null) {
+                                String avatarUrl = resolveAvatarUrl(loadedAvatarPath);
                                 Glide.with(EditProfileActivity.this)
-                                    .load("http://10.106.203.6/blueprint/" + data.getAvatar_path())
+                                    .load(avatarUrl + "?t=" + System.currentTimeMillis())
+                                    .placeholder(R.drawable.ic_profile)
+                                    .error(R.drawable.ic_profile)
                                     .circleCrop()
                                     .into(editAvatar);
                             }
                             // Save avatar path to shared preferences
                             SharedPreferences.Editor editor = userSessionPrefs.edit();
-                            editor.putString("avatar_path", data.getAvatar_path());
+                            editor.putString("avatar_path", loadedAvatarPath);
                             editor.apply();
                         } else {
                             if (editAvatar != null) {
@@ -188,11 +193,26 @@ public class EditProfileActivity extends AppCompatActivity {
         if (imageChanged && selectedImageUri != null) {
             uploadImage(selectedImageUri, username, email, phone, institution, classDepartment, academicYear);
         } else {
-            // Preserve existing avatar path when not uploading new image
-            String existingAvatarPath = userSessionPrefs.getString("avatar_path", null);
+            // Preserve the avatar path loaded from the server when not uploading a new image
+            String existingAvatarPath = (loadedAvatarPath != null && !loadedAvatarPath.isEmpty())
+                ? loadedAvatarPath
+                : userSessionPrefs.getString("avatar_path", null);
             Log.d(TAG, "Preserving existing avatar path: '" + existingAvatarPath + "'");
             updateProfile(existingAvatarPath, username, email, phone, institution, classDepartment, academicYear);
         }
+    }
+
+    private String resolveAvatarUrl(String avatarPath) {
+        String trimmed = avatarPath.trim();
+        if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
+            int idx = trimmed.indexOf("/uploads/");
+            if (idx >= 0) {
+                return BuildConfig.API_BASE_URL + trimmed.substring(idx + 1);
+            }
+            return trimmed;
+        }
+        String normalized = trimmed.startsWith("/") ? trimmed.substring(1) : trimmed;
+        return BuildConfig.API_BASE_URL + normalized;
     }
 
     private void uploadImage(Uri imageUri, String username, String email, String phone, String institution, String classDepartment, String academicYear) {

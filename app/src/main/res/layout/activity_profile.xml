@@ -243,32 +243,6 @@
                     </RelativeLayout>
                 </androidx.cardview.widget.CardView>
 
-                <!-- Subscription option below Edit Profile -->
-                <androidx.cardview.widget.CardView
-                    android:id="@+id/subscription_card"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:foreground="?android:attr/selectableItemBackground"
-                    app:cardCornerRadius="20dp"
-                    app:cardBackgroundColor="@android:color/transparent"
-                    app:cardElevation="0dp">
-
-                    <TextView
-                        android:id="@+id/subscription_option"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:padding="16dp"
-                        android:gravity="center"
-                        android:background="@drawable/frequency_tab_background"
-                        android:text="Subscription Premium"
-                        android:textColor="@android:color/white"
-                        android:textSize="20sp" />
-
-                </androidx.cardview.widget.CardView>
-
             </LinearLayout>
 
         </LinearLayout>

@@ -114,8 +114,14 @@ public class SavedFileAdapter extends RecyclerView.Adapter<SavedFileAdapter.View
     private void openPdf(SavedItem savedItem) {
         String fileUrl = savedItem.getFileUrl();
         if (fileUrl != null && !fileUrl.isEmpty()) {
-            // Replace localhost with the actual IP for Android
-            String androidUrl = fileUrl.replace("http://localhost", "http://10.91.214.6");
+            // Rewrite localhost URLs to the configured backend origin
+            String baseOrigin = BuildConfig.API_BASE_URL;
+            int blueprintIdx = baseOrigin.indexOf("/blueprint");
+            if (blueprintIdx > 0) {
+                baseOrigin = baseOrigin.substring(0, blueprintIdx);
+            }
+            String androidUrl = fileUrl.replace("http://localhost", baseOrigin)
+                    .replace("http://127.0.0.1", baseOrigin);
             Intent intent = new Intent(Intent.ACTION_VIEW);
             intent.setData(Uri.parse(androidUrl));
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);

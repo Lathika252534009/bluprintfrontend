@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
-import { Crown, LogOut, PanelLeftClose, PanelLeftOpen, X } from 'lucide-react';
+import { LogOut, PanelLeftClose, PanelLeftOpen, X } from 'lucide-react';
 import { useAuth, useToast } from '../hooks';
 import { cn } from '../utils';
 import { ACCOUNT_NAV, COMMUNITY_NAV, PRIMARY_NAV, type NavItem } from './navigation';
@@ -183,23 +183,6 @@ export function Sidebar({
           </>
         ) : (
           <>
-            <NavLink
-              to="/subscription"
-              onClick={isMobile ? onCloseMobile : undefined}
-              className="flex items-center gap-3 rounded-xl border border-brand-200/70 bg-brand-50/60 p-2.5 transition-colors hover:bg-brand-100/60 dark:border-brand-800/50 dark:bg-brand-950/40 dark:hover:bg-brand-950/70"
-            >
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-600 text-white shadow-sm">
-                <Crown className="h-4 w-4" />
-              </div>
-              <div className="min-w-0 leading-tight">
-                <p className="truncate text-xs font-bold text-ink dark:text-ink-dark">
-                  Blueprint Premium
-                </p>
-                <p className="truncate text-[11px] text-ink-muted dark:text-ink-dark-muted">
-                  &#8377;100 / month &middot; View plan
-                </p>
-              </div>
-            </NavLink>
             {isAuthenticated && (
               <button
                 type="button"

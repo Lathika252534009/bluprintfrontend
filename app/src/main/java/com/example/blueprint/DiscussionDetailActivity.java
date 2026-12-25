@@ -8,10 +8,12 @@ import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.ImageView;
+import android.widget.PopupMenu;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -21,6 +23,7 @@ import com.example.blueprint.api.ApiResponse;
 import com.example.blueprint.api.ApiService;
 import com.example.blueprint.api.Forum;
 import com.example.blueprint.api.ForumSingleResponse;
+import com.example.blueprint.api.ModerationRequest;
 import com.example.blueprint.api.Reply;
 import com.example.blueprint.api.RetrofitClient;
 
@@ -58,6 +61,7 @@ public class DiscussionDetailActivity extends AppCompatActivity {
 
         apiService = RetrofitClient.getApiService();
         replyAdapter.setApiService(apiService, getSharedPreferences("user_session", MODE_PRIVATE));
+        replyAdapter.setOnBlockListener(this::loadDiscussionDetails);
 
         forumId = getIntent().getIntExtra("forum_id", -1);
         if (forumId == -1) {
@@ -177,6 +181,7 @@ class ReplyAdapter extends RecyclerView.Adapter<ReplyAdapter.ReplyViewHolder> {
     private List<Reply> replies;
     private ApiService apiService;
     private SharedPreferences prefs;
+    private Runnable onBlockListener;
 
     public ReplyAdapter(List<Reply> replies) {
         this.replies = replies;
@@ -185,6 +190,10 @@ class ReplyAdapter extends RecyclerView.Adapter<ReplyAdapter.ReplyViewHolder> {
     public void setApiService(ApiService apiService, SharedPreferences prefs) {
         this.apiService = apiService;
         this.prefs = prefs;
+    }
+
+    public void setOnBlockListener(Runnable onBlockListener) {
+        this.onBlockListener = onBlockListener;
     }
 
     @NonNull
@@ -234,6 +243,67 @@ class ReplyAdapter extends RecyclerView.Adapter<ReplyAdapter.ReplyViewHolder> {
                         }
                     });
         });
+
+        if (holder.moreButton != null) {
+            holder.moreButton.setOnClickListener(v -> {
+                int currentUid = prefs.getInt("user_id", -1);
+                PopupMenu menu = new PopupMenu(v.getContext(), v);
+                menu.getMenu().add(0, 1, 0, "Report reply");
+                if (reply.getUser_id() > 0 && reply.getUser_id() != currentUid) {
+                    menu.getMenu().add(0, 2, 1, "Block user (" + reply.getUsername() + ")");
+                }
+                menu.setOnMenuItemClickListener(item -> {
+                    if (item.getItemId() == 1) {
+                        String[] reasons = {"Spam or misleading", "Harassment or abuse", "Hate speech or offensive", "Other inappropriate content"};
+                        new AlertDialog.Builder(v.getContext())
+                                .setTitle("Report Reply")
+                                .setItems(reasons, (dialog, which) ->
+                                        apiService.moderateForum(String.valueOf(currentUid), ModerationRequest.report("reply", reply.getId(), reasons[which]))
+                                                .enqueue(new Callback<ApiResponse>() {
+                                                    @Override
+                                                    public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
+                                                        Toast.makeText(v.getContext(),
+                                                                response.isSuccessful() ? "Reply reported for moderator review." : "Failed to report reply.",
+                                                                Toast.LENGTH_SHORT).show();
+                                                    }
+
+                                                    @Override
+                                                    public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {
+                                                        Toast.makeText(v.getContext(), "Network error while reporting.", Toast.LENGTH_SHORT).show();
+                                                    }
+                                                }))
+                                .setNegativeButton("Cancel", null)
+                                .show();
+                        return true;
+                    } else if (item.getItemId() == 2) {
+                        new AlertDialog.Builder(v.getContext())
+                                .setTitle("Block " + reply.getUsername() + "?")
+                                .setMessage("Posts and replies from this user will be hidden immediately.")
+                                .setNegativeButton("Cancel", null)
+                                .setPositiveButton("Block", (dialog, which) ->
+                                        apiService.moderateForum(String.valueOf(currentUid), ModerationRequest.block(reply.getUser_id()))
+                                                .enqueue(new Callback<ApiResponse>() {
+                                                    @Override
+                                                    public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
+                                                        if (response.isSuccessful()) {
+                                                            Toast.makeText(v.getContext(), reply.getUsername() + " blocked.", Toast.LENGTH_SHORT).show();
+                                                            if (onBlockListener != null) onBlockListener.run();
+                                                        }
+                                                    }
+
+                                                    @Override
+                                                    public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {
+                                                        Toast.makeText(v.getContext(), "Network error.", Toast.LENGTH_SHORT).show();
+                                                    }
+                                                }))
+                                .show();
+                        return true;
+                    }
+                    return false;
+                });
+                menu.show();
+            });
+        }
     }
 
     @Override
@@ -246,6 +316,7 @@ class ReplyAdapter extends RecyclerView.Adapter<ReplyAdapter.ReplyViewHolder> {
         TextView contentTextView;
         ImageView likeButton;
         TextView likesCountTextView;
+        TextView moreButton;
 
         public ReplyViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -253,6 +324,7 @@ class ReplyAdapter extends RecyclerView.Adapter<ReplyAdapter.ReplyViewHolder> {
             contentTextView = itemView.findViewById(R.id.reply_content);
             likeButton = itemView.findViewById(R.id.reply_like_button);
             likesCountTextView = itemView.findViewById(R.id.reply_likes_count);
+            moreButton = itemView.findViewById(R.id.reply_more_button);
         }
     }
 }

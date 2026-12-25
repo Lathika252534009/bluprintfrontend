@@ -5,7 +5,6 @@ import {
   Calendar,
   Camera,
   ChevronRight,
-  Crown,
   GraduationCap,
   Layers,
   Mail,
@@ -237,16 +236,6 @@ export function ProfilePage() {
                   Edit Profile
                 </span>
                 <ChevronRight className="h-4 w-4 text-ink-muted" />
-              </Link>
-              <Link
-                to="/subscription"
-                className="flex items-center justify-between rounded-xl border border-brand-200 bg-brand-50/70 px-3.5 py-3 text-sm font-semibold text-brand-700 transition-colors hover:bg-brand-100/70 dark:border-brand-800/60 dark:bg-brand-950/50 dark:text-brand-300"
-              >
-                <span className="flex items-center gap-2.5">
-                  <Crown className="h-4 w-4" />
-                  Subscription Premium
-                </span>
-                <ChevronRight className="h-4 w-4" />
               </Link>
             </div>
           </div>

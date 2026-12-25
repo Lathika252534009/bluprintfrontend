@@ -34,7 +34,7 @@ import retrofit2.Response;
 
 public class ProfileActivity extends AppCompatActivity {
 
-    private static final String BASE_URL = "http://10.106.203.6/blueprint/";
+    private static final String BASE_URL = BuildConfig.API_BASE_URL;
 
     private ImageView avatarImageView;
     private TextView usernameTextView;
@@ -87,24 +87,6 @@ public class ProfileActivity extends AppCompatActivity {
             editProfileRow.setOnClickListener(v -> {
                 // This intent starts the EditProfileActivity
                 startActivity(new Intent(ProfileActivity.this, EditProfileActivity.class));
-            });
-        }
-
-        // --- Subscription Card Click Listener ---
-        View subscriptionCard = findViewById(R.id.subscription_card);
-        if (subscriptionCard != null) {
-            subscriptionCard.setOnClickListener(v -> {
-                // Navigate to SubscriptionActivity
-                startActivity(new Intent(ProfileActivity.this, SubscriptionActivity.class));
-            });
-        }
-
-        // --- Subscription TextView Click Listener (additional) ---
-        TextView subscriptionTextView = findViewById(R.id.subscription_option);
-        if (subscriptionTextView != null) {
-            subscriptionTextView.setOnClickListener(v -> {
-                // Navigate to SubscriptionActivity
-                startActivity(new Intent(ProfileActivity.this, SubscriptionActivity.class));
             });
         }
 
@@ -231,15 +213,7 @@ public class ProfileActivity extends AppCompatActivity {
                             }
 
                             if (avatarPath != null && !avatarPath.isEmpty()) {
-                                // Normalize the image URL
-                                String imageUrl;
-                                if (avatarPath.startsWith("http://") || avatarPath.startsWith("https://")) {
-                                    imageUrl = avatarPath;
-                                } else {
-                                    String normalizedPath = avatarPath.startsWith("/") ? avatarPath.substring(1) : avatarPath;
-                                    imageUrl = BASE_URL + normalizedPath;
-                                }
-
+                                String imageUrl = resolveAvatarUrl(avatarPath);
                                 Log.d("ProfileActivity", "Loading avatar image URL: " + imageUrl);
 
                                 // Cache-busting with Glide to avoid stale image
@@ -307,16 +281,9 @@ public class ProfileActivity extends AppCompatActivity {
             String localAvatarPath = prefs.getString("avatar_path", null);
             String imageUriString = prefs.getString("profile_picture_uri", null);
             if (localAvatarPath != null && !localAvatarPath.isEmpty()) {
-                // Normalize and load path from avatar_path (server image path)
-                String imageUrl;
-                if (localAvatarPath.startsWith("http://") || localAvatarPath.startsWith("https://")) {
-                    imageUrl = localAvatarPath;
-                } else {
-                    String normalizedPath = localAvatarPath.startsWith("/") ? localAvatarPath.substring(1) : localAvatarPath;
-                    imageUrl = BASE_URL + normalizedPath;
-                }
+                String imageUrl = resolveAvatarUrl(localAvatarPath);
                 Glide.with(ProfileActivity.this)
-                    .load(imageUrl)
+                    .load(imageUrl + "?t=" + System.currentTimeMillis())
                     .placeholder(R.drawable.ic_profile)
                     .error(R.drawable.ic_profile)
                     .circleCrop()
@@ -338,6 +305,19 @@ public class ProfileActivity extends AppCompatActivity {
                 avatarImageView.setImageResource(R.drawable.ic_profile);
             }
         }
+    }
+
+    private String resolveAvatarUrl(String avatarPath) {
+        String trimmed = avatarPath.trim();
+        if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
+            int idx = trimmed.indexOf("/uploads/");
+            if (idx >= 0) {
+                return BASE_URL + trimmed.substring(idx + 1);
+            }
+            return trimmed;
+        }
+        String normalizedPath = trimmed.startsWith("/") ? trimmed.substring(1) : trimmed;
+        return BASE_URL + normalizedPath;
     }
 
     private void loadCountsFromPrefs() {

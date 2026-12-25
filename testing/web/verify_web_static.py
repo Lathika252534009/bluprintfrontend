@@ -63,7 +63,6 @@ REQUIRED_ROUTES = [
     "/saved",
     "/profile",
     "/profile/edit",
-    "/subscription",
     "/settings",
     "/settings/change-password",
     "/settings/data-management",
@@ -104,7 +103,7 @@ def main() -> int:
         defined_routes = set(re.findall(r'path="([^"]+)"', routes_src))
         missing_routes = [r for r in REQUIRED_ROUTES if r not in defined_routes]
         check(
-            "All 28 application routes exist in AppRoutes.tsx",
+            "All 27 application routes exist in AppRoutes.tsx",
             len(missing_routes) == 0,
             f"verified {len(REQUIRED_ROUTES) - len(missing_routes)}/{len(REQUIRED_ROUTES)}",
         )

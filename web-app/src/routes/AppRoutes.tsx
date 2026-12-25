@@ -35,8 +35,6 @@ const SavedPage = lazy(() => import('../pages/saved/SavedPage').then((m) => ({ d
 
 const ProfilePage = lazy(() => import('../pages/profile/ProfilePage').then((m) => ({ default: m.ProfilePage })));
 const EditProfilePage = lazy(() => import('../pages/profile/EditProfilePage').then((m) => ({ default: m.EditProfilePage })));
-const SubscriptionPage = lazy(() => import('../pages/profile/SubscriptionPage').then((m) => ({ default: m.SubscriptionPage })));
-const PaymentMethodsPage = lazy(() => import('../pages/profile/PaymentMethodsPage').then((m) => ({ default: m.PaymentMethodsPage })));
 
 const SettingsPage = lazy(() => import('../pages/settings/SettingsPage').then((m) => ({ default: m.SettingsPage })));
 const ChangePasswordPage = lazy(() => import('../pages/settings/ChangePasswordPage').then((m) => ({ default: m.ChangePasswordPage })));
@@ -105,11 +103,9 @@ export function AppRoutes() {
             {/* Saved Library */}
             <Route path="/saved" element={<SavedPage />} />
 
-            {/* Profile & Subscription */}
+            {/* Profile */}
             <Route path="/profile" element={<ProfilePage />} />
             <Route path="/profile/edit" element={<EditProfilePage />} />
-            <Route path="/subscription" element={<SubscriptionPage />} />
-            <Route path="/payment-methods" element={<PaymentMethodsPage />} />
 
             {/* Settings & Support */}
             <Route path="/settings" element={<SettingsPage />} />

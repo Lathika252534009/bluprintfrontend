@@ -92,34 +92,34 @@
 
                     <TextView
                         style="@style/PrivacyPolicyContent"
-                        android:text="We implement industry-standard security measures to protect your personal information. Your data is encrypted during transmission and storage. We do not share your information with third parties without your explicit consent." />
+                        android:text="Release builds communicate exclusively over HTTPS (TLS). Access to your account is protected by password hashing on our server. Do not share your account credentials with others. We do not sell your personal information to third parties." />
 
                     <TextView
                         style="@style/PrivacyPolicyTitle"
                         android:layout_marginTop="16dp"
-                        android:text="4. DATA RETENTION" />
+                        android:text="4. DATA RETENTION &amp; ACCOUNT DELETION" />
 
                     <TextView
                         style="@style/PrivacyPolicyContent"
-                        android:text="We retain your information for as long as your account is active or as needed to provide you services. You can request deletion of your data at any time through the Data Management section." />
+                        android:text="We retain your account data and uploaded documents while your account is active. You can permanently delete your account and associated data (profile, scans, blueprints, past papers, schedules, and forum posts) at any time from Settings → Delete Account inside the app." />
 
                     <TextView
                         style="@style/PrivacyPolicyTitle"
                         android:layout_marginTop="16dp"
-                        android:text="5. YOUR RIGHTS" />
+                        android:text="5. YOUR RIGHTS &amp; COMMUNITY SAFETY" />
 
                     <TextView
                         style="@style/PrivacyPolicyContent"
-                        android:text="You have the right to access, update, or delete your personal information. You can also opt-out of notifications and choose what data you want to share with us." />
+                        android:text="You can access, update, or permanently delete your personal information from your Profile and Settings screens. In the Forum, abusive or objectionable content is strictly prohibited; you can report posts or replies and block users directly from the discussion menu." />
 
                     <TextView
                         style="@style/PrivacyPolicyTitle"
                         android:layout_marginTop="16dp"
-                        android:text="6. COOKIES AND TRACKING" />
+                        android:text="6. DEVICE PERMISSIONS &amp; LOCAL STORAGE" />
 
                     <TextView
                         style="@style/PrivacyPolicyContent"
-                        android:text="We use cookies and similar tracking technologies to enhance your experience and analyze app usage. You can manage cookie preferences in your device settings." />
+                        android:text="Blueprint uses Camera and media/file access only when you choose to scan or upload syllabus documents, past papers, or a profile photo. Session preferences are stored locally on your device and cleared when you log out or delete your account." />
 
                     <TextView
                         style="@style/PrivacyPolicyTitle"
@@ -128,7 +128,7 @@
 
                     <TextView
                         style="@style/PrivacyPolicyContent"
-                        android:text="We may update this privacy policy from time to time. We will notify you of any significant changes through the app or via email." />
+                        android:text="We may update this privacy policy from time to time. Any significant changes will be posted in the app and on our public privacy policy page." />
 
                 </LinearLayout>
             </androidx.cardview.widget.CardView>

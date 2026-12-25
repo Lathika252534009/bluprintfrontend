@@ -73,7 +73,6 @@ EXPECTED_PAGE_OBJECT_IDS = [
     "user_name",
     "user_email",
     "edit_profile_row",
-    "subscription_card",
     "change_password_button",
     "data_management_button",
     "privacy_policy_button",

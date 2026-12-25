@@ -50,9 +50,11 @@ public class LoginActivity extends AppCompatActivity {
         });
 
         TextView forgotPasswordLink = findViewById(R.id.forgot_password);
-        forgotPasswordLink.setOnClickListener(v -> {
-            startActivity(new Intent(LoginActivity.this, ForgotPasswordActivity.class));
-        });
+        if (forgotPasswordLink != null) {
+            forgotPasswordLink.setOnClickListener(v ->
+                    Toast.makeText(LoginActivity.this, "Password reset via email is not available yet. Please contact support or change your password in Settings.", Toast.LENGTH_LONG).show()
+            );
+        }
 
         TextView signupPrompt = findViewById(R.id.signup_prompt);
         signupPrompt.setOnClickListener(v -> {
